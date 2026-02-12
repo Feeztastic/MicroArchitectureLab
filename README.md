@@ -1,4 +1,4 @@
-﻿##Architecture Micro-Benchmarks (C++)
+﻿#Architecture Micro-Benchmarks (C++)
 
 This repository contains a set of small C++ programs designed to explore how modern CPU's actually execute program -- not at the language level, but at the <em>hardware behaviour level.</em>
 
@@ -12,7 +12,7 @@ The goal is to measure and reason about:
 All experiments were built in Release mode, x64, /O2, and intentionally structured to prevent the compiler from optimizing away the workload.
 
 
-##Why This Exists
+## Why This Exists
 At the source level, many programs appear equivalent.
 - Same algorithm
 - Same big-O complexity
@@ -23,7 +23,7 @@ These experiments demonstrate that performance is dominated by:
 - How predicatable future memory accesses are
 Rather than how many instructions exist.
 
-##Experiments
+## Experiments
 1) Stride Sweep -- Cache Line Utilization
 We read elements from a large array while increasing the stride:
 stride = 1, 2, 4, 8, 16, 32, 64, ...
@@ -77,7 +77,7 @@ SoA converts memory access into contiguous streams which:
 - Increase useful bytes per cache line
 AoS interleaves unreleated data inside the same cache line.
 
-##Key Takeaways
+## Key Takeaways
 Modern CPUs behave as prediction machines.
 Performance depends on:
 1) Cache line reuse
@@ -86,7 +86,7 @@ Performance depends on:
 4) Data layout determining useful bandwidth
 Notably: Random access is not slow because memory is slow. Random access is slow because the CPU cannot see the future.
 
-##Real World implications
+## Real World implications
 Explains wy:
 - Game engines often use SoA for physics and graphics data.
 - arrays outperform linked lists for large data sets.
@@ -95,7 +95,7 @@ Explains wy:
 - GPUs require coherent memory access patterns for good performance.
 - database scan faster than index walks at scale.
 
-##Build Notes
+## Build Notes
 - Visual Studio 2022
 - Release x64, /O2
 - //std::c++17
@@ -105,11 +105,11 @@ Benchmarks intentionall use:
 - fixed iteration counts
 to prevent optimizer elimination.
 
-##Purpose
+## Purpose
 This repo is not a benchmarking suite.
 It is a set of controlled experiments to understand the relationship between program structure and hardware time.
 
-#Results
+## Results
 Results (Ryzen 7 9800X3D, 32GB RAM)
 
 All tests run single-threaded, Release x64, /O2.
